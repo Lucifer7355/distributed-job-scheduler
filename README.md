@@ -2,6 +2,10 @@
 
 A production-style **distributed job scheduler** inspired by Quartz, Kubernetes CronJobs, and Airflow — built for portfolio and system-design interviews.
 
+### Design docs
+- **[HLD — High Level Design](docs/HLD.md)** — architecture, data flows, scaling, failure modes
+- **[LLD — Low Level Design](docs/LLD.md)** — entities, UML, patterns, SOLID, thread safety, class APIs
+
 ## Why interviewers love this
 
 | Feature | How it's implemented |
