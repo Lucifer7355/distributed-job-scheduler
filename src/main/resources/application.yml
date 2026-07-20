@@ -1,0 +1,60 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: distributed-job-scheduler
+  datasource:
+    url: jdbc:postgresql://localhost:5432/jobscheduler
+    username: scheduler
+    password: scheduler
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      retries: 3
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+djs:
+  node-id: ${HOSTNAME:node-1}
+  kafka:
+    enabled: true
+    topic: djs.job.events
+  leader:
+    lease-ms: 10000
+    tick-ms: 1000
+  heartbeat:
+    ttl-ms: 15000
+  worker:
+    poll-ms: 500
+    batch-size: 5
+    lock-ttl-ms: 30000
+  recovery:
+    poll-ms: 5000
+    stale-ms: 45000
+
+logging:
+  level:
+    com.djs: INFO
+    org.springframework.kafka: WARN
